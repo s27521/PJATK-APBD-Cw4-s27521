@@ -18,13 +18,13 @@ namespace LegacyRenewalApp
             validator.Validate(customerId, planCode, seatCount, paymentMethod);
 
             string normalizedPlanCode = validator.Normalize(planCode);
-            string normalizedPaymentMethod = validator.Normalize(planCode);
+            string normalizedPaymentMethod = validator.Normalize(paymentMethod);
 
             var customerRepository = new CustomerRepository();
             var planRepository = new SubscriptionPlanRepository();
 
             var customer = GetFromRepository<int, Customer>.GetRecord(customerId, customerRepository);
-            var plan = GetFromRepository<string, SubscriptionPlan>.GetRecord(planCode, planRepository);
+            var plan = GetFromRepository<string, SubscriptionPlan>.GetRecord(normalizedPlanCode, planRepository);
 
             if (!customer.IsActive)
             {
