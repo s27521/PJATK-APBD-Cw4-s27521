@@ -1,4 +1,5 @@
 using System;
+using LegacyRenewalApp.Repository;
 using LegacyRenewalApp.Validation;
 
 namespace LegacyRenewalApp
@@ -22,8 +23,8 @@ namespace LegacyRenewalApp
             var customerRepository = new CustomerRepository();
             var planRepository = new SubscriptionPlanRepository();
 
-            var customer = customerRepository.GetById(customerId);
-            var plan = planRepository.GetByCode(normalizedPlanCode);
+            var customer = customerRepository.GetByKey(customerId);
+            var plan = planRepository.GetByKey(normalizedPlanCode);
 
             if (!customer.IsActive)
             {

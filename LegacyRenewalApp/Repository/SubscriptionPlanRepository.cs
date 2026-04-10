@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace LegacyRenewalApp
+namespace LegacyRenewalApp.Repository
 {
-    public class SubscriptionPlanRepository
+    public class SubscriptionPlanRepository : BaseRepository<string, SubscriptionPlan>
     {
         public static readonly Dictionary<string, SubscriptionPlan> Database = new Dictionary<string, SubscriptionPlan>
         {
@@ -13,18 +13,13 @@ namespace LegacyRenewalApp
             { "ENTERPRISE", new SubscriptionPlan { Code = "ENTERPRISE", Name = "Enterprise", MonthlyPricePerSeat = 149m, SetupFee = 300m, IsEducationEligible = false } }
         };
 
-        public SubscriptionPlan GetByCode(string code)
+        protected override void Contains(string key)
         {
-            int randomWaitTime = new Random().Next(500);
-            Thread.Sleep(randomWaitTime);
-
-            string normalizedCode = code.ToUpperInvariant();
+            string normalizedCode = key.ToUpperInvariant();
             if (Database.ContainsKey(normalizedCode))
             {
-                return Database[normalizedCode];
+                throw new ArgumentException($"Plan with code {key} does not exist");
             }
-
-            throw new ArgumentException($"Plan with code {code} does not exist");
         }
     }
 }

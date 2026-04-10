@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace LegacyRenewalApp
+namespace LegacyRenewalApp.Repository
 {
-    public class CustomerRepository
+    public class CustomerRepository : BaseRepository<int, Customer>
     {
         public static readonly Dictionary<int, Customer> Database = new Dictionary<int, Customer>
         {
@@ -15,17 +15,12 @@ namespace LegacyRenewalApp
             { 5, new Customer { Id = 5, FullName = "Nordic Ventures", Email = "finance@nordic.example.com", Segment = "Silver", Country = "Norway", YearsWithCompany = 2, LoyaltyPoints = 30, IsActive = true } }
         };
 
-        public Customer GetById(int customerId)
+        protected override void Contains(int key)
         {
-            int randomWaitTime = new Random().Next(500);
-            Thread.Sleep(randomWaitTime);
-
-            if (Database.ContainsKey(customerId))
+            if (!Database.ContainsKey(key))
             {
-                return Database[customerId];
+                throw new ArgumentException($"Customer with id {key} does not exist");
             }
-
-            throw new ArgumentException($"Customer with id {customerId} does not exist");
         }
     }
 }
