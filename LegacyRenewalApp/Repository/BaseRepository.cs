@@ -11,9 +11,8 @@ public abstract class BaseRepository<K, O>
     {
         int randomWaitTime = new Random().Next(500);
         Thread.Sleep(randomWaitTime);
-        Contains(key);
-        return Database[key];
+        return Validate(key);
     }
 
-    protected abstract void Contains(K key);
+    protected abstract O Validate(K key);
 }

@@ -13,13 +13,14 @@ namespace LegacyRenewalApp.Repository
         };
         protected override Dictionary<string, SubscriptionPlan> Database => _database;
 
-        protected override void Contains(string key)
+        protected override SubscriptionPlan Validate(string key)
         {
             string normalizedCode = key.ToUpperInvariant();
             if (!_database.ContainsKey(normalizedCode))
             {
                 throw new ArgumentException($"Plan with code {key} does not exist");
             }
+            return _database[normalizedCode];
         }
     }
 }

@@ -16,12 +16,13 @@ namespace LegacyRenewalApp.Repository
         };
         protected override Dictionary<int, Customer> Database => _database;
 
-        protected override void Contains(int key)
+        protected override Customer Validate(int key)
         {
             if (!_database.ContainsKey(key))
             {
                 throw new ArgumentException($"Customer with id {key} does not exist");
             }
+            return  _database[key];
         }
     }
 }
