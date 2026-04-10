@@ -27,6 +27,11 @@ public class EntryDataValidator : IEntryDataValidator
         }
     }
 
+    public string Normalize(string str)
+    {
+        return str.Trim().ToLowerInvariant();
+    }
+
     private static bool StringValidator(string str)
     {
         return string.IsNullOrWhiteSpace(str);

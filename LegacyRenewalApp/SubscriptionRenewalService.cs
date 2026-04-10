@@ -17,8 +17,8 @@ namespace LegacyRenewalApp
             var validator = new EntryDataValidator();
             validator.Validate(customerId, planCode, seatCount, paymentMethod);
 
-            string normalizedPlanCode = planCode.Trim().ToUpperInvariant();
-            string normalizedPaymentMethod = paymentMethod.Trim().ToUpperInvariant();
+            string normalizedPlanCode = validator.Normalize(planCode);
+            string normalizedPaymentMethod = validator.Normalize(planCode);
 
             var customerRepository = new CustomerRepository();
             var planRepository = new SubscriptionPlanRepository();

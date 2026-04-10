@@ -7,4 +7,6 @@ public interface IEntryDataValidator
         string planCode,
         int seatCount,
         string paymentMethod);
+
+    string Normalize(string planCode);
 }
