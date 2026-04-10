@@ -29,7 +29,7 @@ public class EntryDataValidator : IEntryDataValidator
 
     public string Normalize(string str)
     {
-        return str.Trim().ToLowerInvariant();
+        return str.Trim().ToUpperInvariant();
     }
 
     private static bool StringValidator(string str)
