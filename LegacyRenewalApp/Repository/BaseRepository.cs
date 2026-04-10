@@ -6,7 +6,7 @@ namespace LegacyRenewalApp.Repository;
 
 public abstract class BaseRepository<K, O>
 {
-    public static readonly Dictionary<K, O> Database;
+    protected abstract Dictionary<K,O> Database { get; }
     public O GetByKey(K key)
     {
         int randomWaitTime = new Random().Next(500);
