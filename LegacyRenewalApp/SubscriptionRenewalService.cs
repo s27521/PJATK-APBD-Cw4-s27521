@@ -23,8 +23,8 @@ namespace LegacyRenewalApp
             var customerRepository = new CustomerRepository();
             var planRepository = new SubscriptionPlanRepository();
 
-            var customer = customerRepository.GetByKey(customerId);
-            var plan = planRepository.GetByKey(normalizedPlanCode);
+            var customer = GetFromRepository<int, Customer>.GetRecord(customerId, customerRepository);
+            var plan = GetFromRepository<string, SubscriptionPlan>.GetRecord(planCode, planRepository);
 
             if (!customer.IsActive)
             {
