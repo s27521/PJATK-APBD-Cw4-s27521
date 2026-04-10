@@ -27,12 +27,12 @@ public class EntryDataValidator : IEntryDataValidator
         }
     }
 
-    private bool StringValidator(String str)
+    private static bool StringValidator(string str)
     {
         return string.IsNullOrWhiteSpace(str);
     }
 
-    private bool IntValidator(int num)
+    private static bool IntValidator(int num)
     {
         return num <= 0;
     }
