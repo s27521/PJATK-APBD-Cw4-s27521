@@ -6,24 +6,34 @@ public class EntryDataValidator : IEntryDataValidator
 {
     public void Validate(int customerId, string planCode, int seatCount, string paymentMethod)
     {
-        if (customerId <= 0)
+        if (IntValidator(customerId))
         {
             throw new ArgumentException("Customer id must be positive");
         }
 
-        if (string.IsNullOrWhiteSpace(planCode))
+        if (StringValidator(planCode))
         {
             throw new ArgumentException("Plan code is required");
         }
 
-        if (seatCount <= 0)
+        if (IntValidator(seatCount))
         {
             throw new ArgumentException("Seat count must be positive");
         }
 
-        if (string.IsNullOrWhiteSpace(paymentMethod))
+        if (StringValidator(paymentMethod))
         {
             throw new ArgumentException("Payment method is required");
         }
+    }
+
+    private bool StringValidator(String str)
+    {
+        return string.IsNullOrWhiteSpace(str);
+    }
+
+    private bool IntValidator(int num)
+    {
+        return num <= 0;
     }
 }
